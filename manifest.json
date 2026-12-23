@@ -1,0 +1,19 @@
+{
+  "name": "Halı Teslim Formu",
+  "short_name": "Halı Takip",
+  "description": "Halı yıkama işletmeleri için hızlı teslim alma ve müşteri takip formu",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F1E7",
+  "theme_color": "#2C3A63",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
