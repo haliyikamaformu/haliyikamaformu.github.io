@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2C3A63">
+<title>Halı Teslim Formu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F1E7;
+    --card:#FFFFFF;
+    --ink:#2A241F;
+    --ink-soft:#6B6157;
+    --indigo:#2C3A63;
+    --terracotta:#BB5836;
+    --terracotta-dark:#9C4527;
+    --green:#3F7A5E;
+    --line:#E6DDCC;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Manrope',system-ui,-apple-system,sans-serif;
+    min-height:100vh;
+    padding-bottom:40px;
+  }
+  .kilim-band{
+    height:10px;
+    background:
+      repeating-linear-gradient(135deg,var(--terracotta) 0 6px, var(--indigo) 6px 12px);
+  }
+  header{
+    padding:22px 20px 18px;
+    background:var(--indigo);
+    color:#fff;
+    position:relative;
+  }
+  header h1{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:22px;
+    margin:0 0 2px;
+    letter-spacing:.2px;
+  }
+  header p{
+    margin:0;
+    font-size:13px;
+    color:#C9D0E0;
+  }
+  .header-btns{
+    position:absolute;
+    top:16px; right:16px;
+    display:flex;
+    gap:8px;
+    align-items:center;
+  }
+  .settings-btn{
+    height:36px;
+    padding:0 12px;
+    border-radius:18px;
+    background:rgba(255,255,255,.12);
+    border:none;
+    color:#fff;
+    font-size:12.5px;
+    font-weight:700;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .abonelik-btn{
+    height:36px;
+    padding:0 12px;
+    border-radius:18px;
+    background:rgba(255,255,255,.12);
+    border:none;
+    color:#fff;
+    font-size:12.5px;
+    font-weight:700;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  main{
+    max-width:480px;
+    margin:0 auto;
+    padding:20px 16px 0;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 16px;
+    margin-bottom:14px;
+  }
+  .card h2{
+    font-family:'Fraunces',serif;
+    font-size:15px;
+    font-weight:600;
+    margin:0 0 14px;
+    color:var(--terracotta-dark);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+  }
+  label{
+    display:block;
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink-soft);
+    margin-bottom:5px;
+  }
+  .field{margin-bottom:14px;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  input, select{
+    width:100%;
+    padding:11px 12px;
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    font-size:15px;
+    font-family:inherit;
+    color:var(--ink);
+    background:#FDFBF7;
+  }
+  input:focus, select:focus{
+    outline:none;
+    border-color:var(--indigo);
+  }
+  .btn{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:none;
+    font-size:15px;
+    font-weight:700;
+    font-family:inherit;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+  }
+  .btn-wa{
+    background:var(--green);
+    color:#fff;
+    margin-bottom:10px;
+  }
+  .btn-sms{
+    background:#fff;
+    color:var(--indigo);
+    border:1.5px solid var(--indigo);
+  }
+  .btn:active{transform:scale(.98);}
+  .preview{
+    white-space:pre-wrap;
+    font-size:13.5px;
+    line-height:1.55;
+    color:var(--ink-soft);
+    background:#FDFBF7;
+    border:1px dashed var(--line);
+    border-radius:10px;
+    padding:12px;
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .25s ease;
+  }
+  .preview.open{max-height:500px;margin-top:12px;}
+  .toggle-preview{
+    font-size:12.5px;
+    color:var(--indigo);
+    background:none;
+    border:none;
+    padding:0;
+    text-decoration:underline;
+    cursor:pointer;
+  }
+  .history-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 0;
+    border-bottom:1px solid var(--line);
+    font-size:13.5px;
+  }
+  .history-item:last-child{border-bottom:none;}
+  .history-item .meta{color:var(--ink-soft);font-size:12px;}
+  .mini-btn{
+    background:var(--indigo);
+    color:#fff;
+    border:none;
+    padding:6px 10px;
+    border-radius:8px;
+    font-size:12px;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  .empty{color:var(--ink-soft);font-size:13px;}
+  .tabs{
+    display:flex;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .tab-btn{
+    flex:1;
+    padding:10px 8px;
+    border-radius:10px;
+    border:1.5px solid var(--line);
+    background:#FDFBF7;
+    color:var(--ink-soft);
+    font-family:inherit;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .tab-btn.active{
+    background:var(--indigo);
+    color:#fff;
+    border-color:var(--indigo);
+  }
+  .tab-count{
+    display:inline-block;
+    font-size:11px;
+    opacity:.85;
+  }
+  .teslim-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:11px 0;
+    border-bottom:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  .teslim-item:last-child{border-bottom:none;}
+  .teslim-item .meta{color:var(--ink-soft);font-size:12px;margin-top:2px;}
+  .mini-btn-navy{
+    background:var(--indigo);
+    color:#fff;
+    border:none;
+    padding:7px 10px;
+    border-radius:8px;
+    font-size:12px;
+    cursor:pointer;
+    font-family:inherit;
+    white-space:nowrap;
+  }
+  .mini-btn-ghost{
+    background:none;
+    color:var(--ink-soft);
+    border:1px solid var(--line);
+    padding:7px 10px;
+    border-radius:8px;
+    font-size:12px;
+    cursor:pointer;
+    font-family:inherit;
+    white-space:nowrap;
+  }
+  .hint{
+    font-weight:500;
+    color:var(--green);
+    text-transform:none;
+    letter-spacing:0;
+    font-size:12px;
+  }
+  .price-row{
+    display:grid;
+    grid-template-columns:1fr 90px;
+    gap:10px;
+    align-items:center;
+    margin-bottom:10px;
+  }
+  .price-row span{font-size:13.5px;color:var(--ink);}
+  .price-row input{padding:9px 10px;font-size:14px;}
+
+  .overlay{
+    position:fixed;inset:0;
+    background:rgba(42,36,31,.5);
+    display:none;
+    align-items:flex-end;
+    z-index:20;
+  }
+  .overlay.open{display:flex;}
+  .sheet{
+    background:#fff;
+    width:100%;
+    border-radius:20px 20px 0 0;
+    padding:22px 18px 28px;
+    max-width:480px;
+    margin:0 auto;
+  }
+  .sheet h3{
+    font-family:'Fraunces',serif;
+    margin:0 0 16px;
+    font-size:17px;
+  }
+  .sheet .btn{background:var(--indigo);color:#fff;margin-top:6px;}
+  .close-sheet{
+    display:block;
+    text-align:center;
+    margin-top:12px;
+    font-size:13px;
+    color:var(--ink-soft);
+    background:none;border:none;cursor:pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="kilim-band"></div>
+<header>
+  <div class="header-btns">
+    <button class="abonelik-btn" id="openAbonelik" aria-label="Abonelik">Abonelik</button>
+    <button class="settings-btn" id="openSettings" aria-label="İlk Kayıt">İlk Kayıt</button>
+  </div>
+  <h1 id="bizName">Halı Yıkama</h1>
+  <p>Teslim alma formu</p>
+</header>
+
+<main>
+  <form id="form">
+    <div class="card">
+      <h2>Müşteri &amp; Ürün</h2>
+      <div class="field">
+        <label for="musteriAdi">Müşteri Adı Soyadı</label>
+        <input type="text" id="musteriAdi" required placeholder="Örn. Ahmet Yılmaz">
+      </div>
+      <div class="field">
+        <label for="musteriTel">Müşteri Telefonu</label>
+        <input type="tel" id="musteriTel" required placeholder="0532 000 00 00">
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="alisTarihi">Alım Tarihi</label>
+          <input type="date" id="alisTarihi" required>
+        </div>
+        <div class="field">
+          <label for="teslimTarihi">Tahmini Teslim</label>
+          <input type="date" id="teslimTarihi" required>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="adet">Adet</label>
+          <input type="number" id="adet" min="1" required placeholder="11">
+        </div>
+        <div class="field">
+          <label for="m2">Toplam M²</label>
+          <input type="number" id="m2" min="0" step="0.5" required placeholder="36">
+        </div>
+      </div>
+      <div class="field">
+        <label for="urunCinsi">Ürün Cinsi</label>
+        <select id="urunCinsi" required>
+          <option value="Makina Halısı">Makina Halısı</option>
+          <option value="Yün Halı">Yün Halı</option>
+          <option value="Shaggy">Shaggy</option>
+          <option value="Bambu">Bambu</option>
+          <option value="Diğer">Diğer (elle gir)</option>
+        </select>
+      </div>
+      <div class="field" id="ozelUrunWrap" style="display:none;">
+        <label for="ozelUrun">Ürün Adı</label>
+        <input type="text" id="ozelUrun" placeholder="Örn. İpek Halı">
+      </div>
+      <div class="field">
+        <label for="tutar">Ödenecek Tutar (TL) <span id="tutarHint" class="hint"></span></label>
+        <input type="number" id="tutar" min="0" step="0.01" required placeholder="3240">
+      </div>
+    </div>
+
+    <div class="card">
+      <button type="button" class="toggle-preview" id="toggleBtn">Mesaj önizlemesini göster</button>
+      <div class="preview" id="preview"></div>
+    </div>
+
+    <button type="button" class="btn btn-wa" id="sendWa">📲 WhatsApp'tan Gönder</button>
+    <button type="button" class="btn btn-sms" id="sendSms">✉️ Normal Mesajla Gönder</button>
+  </form>
+
+  <div class="card" style="margin-top:20px;">
+    <h2 id="historyBaslik">Bugünün Kayıtları</h2>
+    <div id="history"><p class="empty">Henüz kayıt yok.</p></div>
+  </div>
+
+  <div class="card" style="margin-top:14px;">
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabBekleyen">Teslim Bekleyen <span id="countBekleyen" class="tab-count"></span></button>
+      <button type="button" class="tab-btn" id="tabTeslim">Teslim Edilen <span id="countTeslim" class="tab-count"></span></button>
+      <button type="button" id="yenileBtn" title="Diğer telefonlardaki kayıtları çek" style="flex:0 0 auto;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:#FDFBF7;cursor:pointer;font-size:15px;">🔄</button>
+    </div>
+    <p id="senkronDurumu" style="font-size:11.5px;color:var(--ink-soft);margin:0 0 10px;"></p>
+    <div id="teslimListesi"></div>
+  </div>
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <h3>İşletme Bilgileri</h3>
+    <div class="field">
+      <label for="setName">İşletme Adı</label>
+      <input type="text" id="setName" placeholder="... Halı Yıkama">
+    </div>
+    <div class="field">
+      <label for="setTel">Telefon 1</label>
+      <input type="text" id="setTel" placeholder="0312 000 00 00">
+    </div>
+    <div class="field">
+      <label for="setTel2">Telefon 2 (opsiyonel)</label>
+      <input type="text" id="setTel2" placeholder="0532 000 00 00">
+    </div>
+    <label style="margin-top:4px;">M² Başı Fiyat (TL)</label>
+    <div class="price-row"><span>Makina Halısı</span><input type="number" id="pMakina" min="0" step="0.5"></div>
+    <div class="price-row"><span>Yün Halı</span><input type="number" id="pYun" min="0" step="0.5"></div>
+    <div class="price-row"><span>Shaggy</span><input type="number" id="pShaggy" min="0" step="0.5"></div>
+    <div class="price-row"><span>Bambu</span><input type="number" id="pBambu" min="0" step="0.5"></div>
+
+    <button class="btn" id="csvIndirBtn" style="background:var(--terracotta);margin-bottom:8px;">📥 Tüm Kayıtları CSV Olarak İndir</button>
+    <button class="btn" id="saveSettings">Kaydet</button>
+    <button class="close-sheet" id="closeSettings">Kapat</button>
+  </div>
+</div>
+
+<div class="overlay" id="teslimOverlay">
+  <div class="sheet">
+    <h3>Teslim mesajı nasıl gönderilsin?</h3>
+    <button type="button" class="btn btn-wa" id="teslimWaBtn">📲 WhatsApp'tan Gönder</button>
+    <button type="button" class="btn btn-sms" id="teslimSmsBtn">✉️ Normal Mesajla Gönder</button>
+    <button type="button" class="close-sheet" id="teslimIptal">Vazgeç</button>
+  </div>
+</div>
+
+<div class="overlay" id="abonelikOverlay">
+  <div class="sheet">
+    <h3>📋 Abonelik</h3>
+    <div class="field">
+      <label for="abonelikAy">Kaç Aylık Abonelik?</label>
+      <select id="abonelikAy">
+        <option value="1">1 Ay - 399 TL</option>
+        <option value="3">3 Ay - 1.099 TL</option>
+        <option value="6">6 Ay - 1.999 TL</option>
+        <option value="12">12 Ay - 3.599 TL</option>
+      </select>
+    </div>
+    <button type="button" class="btn" id="shopierBtn" style="background:#5C4EE5;margin-bottom:8px;">💳 Kartla Öde (Shopier)</button>
+    <button type="button" class="btn" id="havaleBtn" style="background:#fff;color:var(--indigo);border:1.5px solid var(--indigo);margin-bottom:8px;">🏦 Havale/EFT ile Öde</button>
+    <button type="button" class="close-sheet" id="abonelikKapat">Kapat</button>
+  </div>
+</div>
+
+<div class="overlay" id="havaleOverlay">
+  <div class="sheet">
+    <h3>IBAN talebi nasıl gönderilsin?</h3>
+    <button type="button" class="btn btn-wa" id="havaleWaBtn">📲 WhatsApp'tan Gönder</button>
+    <button type="button" class="btn btn-sms" id="havaleSmsBtn">✉️ Normal Mesajla Gönder</button>
+    <button type="button" class="close-sheet" id="havaleIptal">Vazgeç</button>
+  </div>
+</div>
+
+<div class="overlay" id="teslimBilgisiOverlay">
+  <div class="sheet">
+    <h3>Teslim Tarihi</h3>
+    <div class="field">
+      <label for="teslimBilgisiTarih">Halılar hangi tarihte teslim edilecek?</label>
+      <input type="date" id="teslimBilgisiTarih">
+    </div>
+    <button type="button" class="btn" id="teslimBilgisiDevam" style="background:var(--indigo);color:#fff;margin-bottom:8px;">Devam Et</button>
+    <button type="button" class="close-sheet" id="teslimBilgisiIptal1">Vazgeç</button>
+  </div>
+</div>
+
+<div class="overlay" id="teslimBilgisiKanalOverlay">
+  <div class="sheet">
+    <h3>Teslim bilgisi nasıl gönderilsin?</h3>
+    <button type="button" class="btn btn-wa" id="teslimBilgisiWaBtn">📲 WhatsApp'tan Gönder</button>
+    <button type="button" class="btn btn-sms" id="teslimBilgisiSmsBtn">✉️ Normal Mesajla Gönder</button>
+    <button type="button" class="close-sheet" id="teslimBilgisiIptal2">Vazgeç</button>
+  </div>
+</div>
+
+<script>
+const LS_NAME = 'hy_isletme_adi';
+const LS_TEL = 'hy_isletme_tel';
+const LS_TEL2 = 'hy_isletme_tel2';
+const LS_ABONELIK_DURUM = 'hy_abonelik_durum';
+const LS_ABONELIK_ZAMAN = 'hy_abonelik_zaman';
+const LS_HISTORY = 'hy_gecmis';
+const LS_PRICES = 'hy_fiyatlar';
+// Google Sheet Web App linkini buraya sabit olarak yaz (Apps Script > Dağıt sonrası verilen /exec linki)
+const BACKUP_URL = 'https://script.google.com/macros/s/AKfycbyEGgnyOrQc4KmSjDxLoZ5o4tjF4TD94XB8E3ZBC0Pwskip0AUmxDluY_Z6WCkX8T3URg/exec';
+
+// Abonelik ödeme linki ve IBAN taleplerinin gideceği numara (sistem sahibi - Mustafa)
+const SHOPIER_URL = 'https://www.shopier.com/BultenAI/49963124';
+const SAHIP_TELEFON = '05415114000'; // Mustafa
+
+const PRICE_DEFAULTS = {
+  'Makina Halısı': 90,
+  'Yün Halı': 150,
+  'Shaggy': 130,
+  'Bambu': 110
+};
+
+function getPrices(){
+  const saved = JSON.parse(localStorage.getItem(LS_PRICES) || 'null');
+  return saved || PRICE_DEFAULTS;
+}
+
+const els = {
+  musteriAdi: document.getElementById('musteriAdi'),
+  musteriTel: document.getElementById('musteriTel'),
+  alisTarihi: document.getElementById('alisTarihi'),
+  teslimTarihi: document.getElementById('teslimTarihi'),
+  adet: document.getElementById('adet'),
+  m2: document.getElementById('m2'),
+  urunCinsi: document.getElementById('urunCinsi'),
+  ozelUrun: document.getElementById('ozelUrun'),
+  tutar: document.getElementById('tutar'),
+};
+
+// Varsayılan tarihler
+const bugun = new Date();
+els.alisTarihi.value = toInputDate(bugun);
+const teslim = new Date(bugun); teslim.setDate(teslim.getDate() + 7);
+els.teslimTarihi.value = toInputDate(teslim);
+
+function toInputDate(d){
+  return d.toISOString().slice(0,10);
+}
+
+function formatTarih(inputDateStr){
+  const d = new Date(inputDateStr + 'T00:00:00');
+  const gun = d.getDate();
+  const ay = d.toLocaleDateString('tr-TR', {month:'long'});
+  const haftaGunu = d.toLocaleDateString('tr-TR', {weekday:'long'});
+  return `${gun} ${ay} ${haftaGunu}`;
+}
+
+function isletmeAdi(){
+  return localStorage.getItem(LS_NAME) || '... Halı Yıkama';
+}
+function isletmeTel(){
+  return localStorage.getItem(LS_TEL) || '';
+}
+function isletmeTel2(){
+  return localStorage.getItem(LS_TEL2) || '';
+}
+// Mesajın altında gösterilecek iletişim satırı - iki telefon da girilmişse ikisini de gösterir
+function iletisimSatiri(){
+  const tel1 = isletmeTel();
+  const tel2 = isletmeTel2();
+  if(tel1 && tel2) return `\nİletişim: ${tel1} / ${tel2}`;
+  if(tel1) return `\nİletişim: ${tel1}`;
+  return '';
+}
+
+function urunAdi(){
+  return els.urunCinsi.value === 'Diğer' ? (els.ozelUrun.value || 'Halı') : els.urunCinsi.value;
+}
+
+function buildMessage(){
+  const tutarSayi = parseFloat(els.tutar.value || '0').toFixed(1);
+  return `Sayın ${els.musteriAdi.value || '............'}, ${formatTarih(els.alisTarihi.value)} tarihinde ürünleriniz alınmıştır. Temizleme işlemleri bittikten sonra ${formatTarih(els.teslimTarihi.value)} günü gün içinde teslim edilecektir. Not: Halılarınız naylon hurçlu teslim edilmekte olup ödeme teslimatta nakit alınmaktadır. Teşekkür ederiz.
+
+Ürünleriniz,
+
+${els.adet.value || '-'} Adet ${urunAdi()} ${els.m2.value || '-'} M2
+
+Toplam Tutar: ${tutarSayi} TL
+
+${isletmeAdi()}${iletisimSatiri()}`;
+}
+
+function normalizePhone(raw){
+  let d = raw.replace(/\D/g, '');
+  if(d.startsWith('0')) d = '90' + d.slice(1);
+  else if(d.startsWith('90')) { /* already ok */ }
+  else if(d.length === 10) d = '90' + d;
+  return d;
+}
+
+// Önizleme
+const previewBox = document.getElementById('preview');
+const toggleBtn = document.getElementById('toggleBtn');
+toggleBtn.addEventListener('click', ()=>{
+  const open = previewBox.classList.toggle('open');
+  previewBox.textContent = buildMessage();
+  toggleBtn.textContent = open ? 'Mesaj önizlemesini gizle' : 'Mesaj önizlemesini göster';
+});
+document.getElementById('form').addEventListener('input', ()=>{
+  if(previewBox.classList.contains('open')) previewBox.textContent = buildMessage();
+});
+
+// Ürün cinsi veya m2 değişince tutarı otomatik hesapla
+const tutarHint = document.getElementById('tutarHint');
+const ozelUrunWrap = document.getElementById('ozelUrunWrap');
+
+function urunCinsiDegisti(){
+  const digerMi = els.urunCinsi.value === 'Diğer';
+  ozelUrunWrap.style.display = digerMi ? 'block' : 'none';
+  autoCalc();
+}
+
+function autoCalc(){
+  if(els.urunCinsi.value === 'Diğer'){
+    tutarHint.textContent = 'Bu üründe fiyatı elle gir';
+    if(previewBox.classList.contains('open')) previewBox.textContent = buildMessage();
+    return;
+  }
+  const prices = getPrices();
+  const birimFiyat = prices[els.urunCinsi.value] || 0;
+  const m2Deger = parseFloat(els.m2.value || '0');
+  if(m2Deger > 0 && birimFiyat > 0){
+    const hesap = (m2Deger * birimFiyat);
+    els.tutar.value = hesap.toFixed(1);
+    tutarHint.textContent = `(${birimFiyat} TL/m² üzerinden otomatik hesaplandı)`;
+  } else {
+    tutarHint.textContent = '';
+  }
+  if(previewBox.classList.contains('open')) previewBox.textContent = buildMessage();
+}
+els.urunCinsi.addEventListener('change', urunCinsiDegisti);
+els.m2.addEventListener('input', autoCalc);
+// Kullanıcı tutarı elle değiştirirse otomatik ipucu metnini temizle
+els.tutar.addEventListener('input', ()=>{
+  if(els.urunCinsi.value !== 'Diğer') tutarHint.textContent = '';
+});
+
+function validate(){
+  const req = ['musteriAdi','musteriTel','alisTarihi','teslimTarihi','adet','m2','urunCinsi','tutar'];
+  for(const k of req){
+    if(!els[k].value){
+      els[k].focus();
+      alert('Lütfen tüm alanları doldurun.');
+      return false;
+    }
+  }
+  if(els.urunCinsi.value === 'Diğer' && !els.ozelUrun.value){
+    els.ozelUrun.focus();
+    alert('Lütfen ürün adını yazın.');
+    return false;
+  }
+  return true;
+}
+
+function saveHistory(){
+  const list = JSON.parse(localStorage.getItem(LS_HISTORY) || '[]');
+  const yeniKayit = {
+    id: Date.now() + '_' + Math.random().toString(36).slice(2,7),
+    isim: els.musteriAdi.value,
+    tel: els.musteriTel.value,
+    adet: els.adet.value,
+    urun: urunAdi(),
+    m2: els.m2.value,
+    tutarDeger: els.tutar.value,
+    ozet: `${els.adet.value} Adet ${urunAdi()}, ${els.tutar.value} TL`,
+    tarih: els.alisTarihi.value,
+    tahminiTeslim: els.teslimTarihi.value,
+    mesaj: buildMessage(),
+    durum: 'bekliyor',
+    teslimEdildiTarihi: null
+  };
+  list.unshift(yeniKayit);
+  localStorage.setItem(LS_HISTORY, JSON.stringify(list.slice(0,300)));
+  renderHistory();
+  renderTeslimListesi();
+  kaydiYedekle(yeniKayit, 'yeni');
+}
+
+function renderHistory(){
+  const list = JSON.parse(localStorage.getItem(LS_HISTORY) || '[]');
+  const bugunStr = toInputDate(new Date());
+  const bugunkuler = list.filter(item => item.tarih === bugunStr);
+  const box = document.getElementById('history');
+  const baslik = document.getElementById('historyBaslik');
+  if(baslik) baslik.textContent = `Bugünün Kayıtları (${bugunkuler.length})`;
+  if(bugunkuler.length === 0){
+    box.innerHTML = '<p class="empty">Bugün henüz kayıt yok.</p>';
+    return;
+  }
+  box.innerHTML = bugunkuler.map((item) => {
+    const i = list.indexOf(item);
+    return `
+    <div class="history-item">
+      <div>
+        <div>${item.isim}</div>
+        <div class="meta">${item.ozet}</div>
+      </div>
+      <button class="mini-btn" data-i="${i}">Tekrar Gönder</button>
+    </div>
+  `;}).join('');
+  box.querySelectorAll('.mini-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const item = list[btn.dataset.i];
+      openWa(item.tel, item.mesaj);
+    });
+  });
+}
+
+function migrateHistory(){
+  const list = JSON.parse(localStorage.getItem(LS_HISTORY) || '[]');
+  let degisti = false;
+  list.forEach(item => {
+    if(!item.id){
+      item.id = Date.now() + '_' + Math.random().toString(36).slice(2,9);
+      degisti = true;
+    }
+    if(!item.durum){
+      item.durum = 'bekliyor';
+      degisti = true;
+    }
+    if(item.teslimEdildiTarihi === undefined){
+      item.teslimEdildiTarihi = null;
+      degisti = true;
+    }
+    if(item.adet === undefined){
+      // Eski kayıtlarda "12 Adet Makina Halısı, 500 TL" formatındaki özet metninden ayrıştırmayı dene
+      const eslesme = (item.ozet || '').match(/^(\d+(?:\.\d+)?)\s*Adet\s*(.*?),\s*([\d.]+)\s*TL$/i);
+      item.adet = eslesme ? eslesme[1] : '';
+      item.urun = eslesme ? eslesme[2] : '';
+      item.m2 = '';
+      item.tutarDeger = eslesme ? eslesme[3] : '';
+      degisti = true;
+    }
+  });
+  if(degisti){
+    localStorage.setItem(LS_HISTORY, JSON.stringify(list));
+  }
+}
+
+function gunFarki(tarihStr){
+  const o = new Date(tarihStr + 'T00:00:00');
+  const b = new Date(toInputDate(new Date()) + 'T00:00:00');
+  return Math.round((b - o) / (1000*60*60*24));
+}
+
+let aktifSekme = 'bekleyen';
+
+function buildTeslimMesaji(item){
+  return `Sayın ${item.isim}, halılarınız teslim edilmiştir. Bizi tercih ettiğiniz için teşekkür ederiz, yine bekleriz. İyi günlerde kullanın.
+
+${isletmeAdi()}${iletisimSatiri()}`;
+}
+
+let pendingTeslimItem = null;
+
+function markTeslimEdildi(id){
+  const list = JSON.parse(localStorage.getItem(LS_HISTORY) || '[]');
+  const item = list.find(x => x.id === id);
+  if(item){
+    item.durum = 'teslim_edildi';
+    item.teslimEdildiTarihi = toInputDate(new Date());
+    localStorage.setItem(LS_HISTORY, JSON.stringify(list));
+    pendingTeslimItem = item;
+    document.getElementById('teslimOverlay').classList.add('open');
+    kaydiYedekle(item, 'teslim_edildi');
+  }
+  renderTeslimListesi();
+}
+
+document.getElementById('teslimWaBtn').addEventListener('click', ()=>{
+  if(pendingTeslimItem) openWa(pendingTeslimItem.tel, buildTeslimMesaji(pendingTeslimItem));
+  document.getElementById('teslimOverlay').classList.remove('open');
+  pendingTeslimItem = null;
+});
+document.getElementById('teslimSmsBtn').addEventListener('click', ()=>{
+  if(pendingTeslimItem) openSms(pendingTeslimItem.tel, buildTeslimMesaji(pendingTeslimItem));
+  document.getElementById('teslimOverlay').classList.remove('open');
+  pendingTeslimItem = null;
+});
+document.getElementById('teslimIptal').addEventListener('click', ()=>{
+  document.getElementById('teslimOverlay').classList.remove('open');
+  pendingTeslimItem = null;
+});
+document.getElementById('teslimOverlay').addEventListener('click', (e)=>{
+  if(e.target.id === 'teslimOverlay'){
+    document.getElementById('teslimOverlay').classList.remove('open');
+    pendingTeslimItem = null;
+  }
+});
+
+// Abonelik paneli aç/kapat
+document.getElementById('openAbonelik').addEventListener('click', ()=>{
+  document.getElementById('abonelikOverlay').classList.add('open');
+});
+document.getElementById('abonelikKapat').addEventListener('click', ()=>{
+  document.getElementById('abonelikOverlay').classList.remove('open');
+});
+document.getElementById('abonelikOverlay').addEventListener('click', (e)=>{
+  if(e.target.id === 'abonelikOverlay'){
+    document.getElementById('abonelikOverlay').classList.remove('open');
+  }
+});
+
+// Abonelik: Kartla Öde (Shopier)
+document.getElementById('shopierBtn').addEventListener('click', ()=>{
+  window.open(SHOPIER_URL, '_blank');
+  document.getElementById('abonelikOverlay').classList.remove('open');
+});
+
+// Abonelik: Havale/EFT - IBAN talebini WhatsApp/SMS ile sahibe gönder
+const ABONELIK_FIYATLARI = { '1': '399 TL', '3': '1.099 TL', '6': '1.999 TL', '12': '3.599 TL' };
+function havaleMesaji(){
+  const ay = document.getElementById('abonelikAy').value;
+  const fiyat = ABONELIK_FIYATLARI[ay] || '';
+  return `Merhaba, ben ${isletmeAdi()}. Halı Yıkama Takip Sistemi için ${ay} aylık (${fiyat}) abonelik başlatmak istiyorum. IBAN bilgisini alabilir miyim?`;
+}
+document.getElementById('havaleBtn').addEventListener('click', ()=>{
+  if(!SAHIP_TELEFON || SAHIP_TELEFON.indexOf('BURAYA_KENDI') !== -1){
+    alert('Sistem sahibinin telefon numarası henüz koda tanımlanmamış.');
+    return;
+  }
+  document.getElementById('abonelikOverlay').classList.remove('open');
+  document.getElementById('havaleOverlay').classList.add('open');
+});
+document.getElementById('havaleWaBtn').addEventListener('click', ()=>{
+  openWa(SAHIP_TELEFON, havaleMesaji());
+  document.getElementById('havaleOverlay').classList.remove('open');
+});
+document.getElementById('havaleSmsBtn').addEventListener('click', ()=>{
+  openSms(SAHIP_TELEFON, havaleMesaji());
+  document.getElementById('havaleOverlay').classList.remove('open');
+});
+document.getElementById('havaleIptal').addEventListener('click', ()=>{
+  document.getElementById('havaleOverlay').classList.remove('open');
+});
+document.getElementById('havaleOverlay').addEventListener('click', (e)=>{
+  if(e.target.id === 'havaleOverlay'){
+    document.getElementById('havaleOverlay').classList.remove('open');
+  }
+});
+
+// Teslim Bilgisi: tarih seç -> kanal seç -> "halılarınız X tarihinde teslim edilecek" mesajı gönder
+let pendingTeslimBilgisiItem = null;
+
+function teslimBilgisiAc(id){
+  const list = JSON.parse(localStorage.getItem(LS_HISTORY) || '[]');
+  const item = list.find(x => x.id === id);
+  if(!item) return;
+  pendingTeslimBilgisiItem = item;
+  document.getElementById('teslimBilgisiTarih').value = item.tahminiTeslim || toInputDate(new Date());
+  document.getElementById('teslimBilgisiOverlay').classList.add('open');
+}
+
+function teslimBilgisiMesaji(tarihStr){
+  return `Sayın ${pendingTeslimBilgisiItem.isim}, halılarınız ${formatTarih(tarihStr)} tarihinde teslim edilecektir. İyi günler.
+
+${isletmeAdi()}${iletisimSatiri()}`;
+}
+
+document.getElementById('teslimBilgisiDevam').addEventListener('click', ()=>{
+  const tarih = document.getElementById('teslimBilgisiTarih').value;
+  if(!tarih){
+    alert('Lütfen bir tarih seçin.');
+    return;
+  }
+  document.getElementById('teslimBilgisiOverlay').classList.remove('open');
+  document.getElementById('teslimBilgisiKanalOverlay').classList.add('open');
+});
+document.getElementById('teslimBilgisiIptal1').addEventListener('click', ()=>{
+  document.getElementById('teslimBilgisiOverlay').classList.remove('open');
+  pendingTeslimBilgisiItem = null;
+});
+document.getElementById('teslimBilgisiOverlay').addEventListener('click', (e)=>{
+  if(e.target.id === 'teslimBilgisiOverlay'){
+    document.getElementById('teslimBilgisiOverlay').classList.remove('open');
+    pendingTeslimBilgisiItem = null;
+  }
+});
+
+document.getElementById('teslimBilgisiWaBtn').addEventListener('click', ()=>{
+  const tarih = document.getElementById('teslimBilgisiTarih').value;
+  openWa(pendingTeslimBilgisiItem.tel, teslimBilgisiMesaji(tarih));
+  document.getElementById('teslimBilgisiKanalOverlay').classList.remove('open');
+  pendingTeslimBilgisiItem = null;
+});
+document.getElementById('teslimBilgisiSmsBtn').addEventListener('click', ()=>{
+  const tarih = document.getElementById('teslimBilgisiTarih').value;
+  openSms(pendingTeslimBilgisiItem.tel, teslimBilgisiMesaji(tarih));
+  document.getElementById('teslimBilgisiKanalOverlay').classList.remove('open');
+  pendingTeslimBilgisiItem = null;
+});
+document.getElementById('teslimBilgisiIptal2').addEventListener('click', ()=>{
+  document.getElementById('teslimBilgisiKanalOverlay').classList.remove('open');
+  pendingTeslimBilgisiItem = null;
+});
+document.getElementById('teslimBilgisiKanalOverlay').addEventListener('click', (e)=>{
+  if(e.target.id === 'teslimBilgisiKanalOverlay'){
+    document.getElementById('teslimBilgisiKanalOverlay').classList.remove('open');
+    pendingTeslimBilgisiItem = null;
+  }
+});
+
+function geriAl(id){
+  const list = JSON.parse(localStorage.getItem(LS_HISTORY) || '[]');
+  const item = list.find(x => x.id === id);
+  if(item){
+    item.durum = 'bekliyor';
+    item.teslimEdildiTarihi = null;
+    localStorage.setItem(LS_HISTORY, JSON.stringify(list));
+    kaydiYedekle(item, 'geri_al');
+  }
+  renderTeslimListesi();
+}
+
+function renderTeslimListesi(){
+  const list = JSON.parse(localStorage.getItem(LS_HISTORY) || '[]');
+  const bekleyenler = list.filter(x => (x.durum || 'bekliyor') === 'bekliyor');
+  const teslimEdilenler = list.filter(x => x.durum === 'teslim_edildi' && x.teslimEdildiTarihi && gunFarki(x.teslimEdildiTarihi) <= 7);
+
+  document.getElementById('countBekleyen').textContent = bekleyenler.length ? `(${bekleyenler.length})` : '';
+  document.getElementById('countTeslim').textContent = teslimEdilenler.length ? `(${teslimEdilenler.length})` : '';
+
+  const box = document.getElementById('teslimListesi');
+
+  if(aktifSekme === 'bekleyen'){
+    if(bekleyenler.length === 0){
+      box.innerHTML = '<p class="empty">Teslim bekleyen müşteri yok.</p>';
+      return;
+    }
+    box.innerHTML = bekleyenler.map(item => `
+      <div class="teslim-item">
+        <div>
+          <div>${item.isim}</div>
+          <div class="meta">${item.ozet}</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          <button class="mini-btn-ghost" data-id="${item.id}" data-tur="bilgi">📅 Teslim Bilgisi</button>
+          <button class="mini-btn-navy" data-id="${item.id}" data-tur="teslim">Teslim Edildi</button>
+        </div>
+      </div>
+    `).join('');
+    box.querySelectorAll('.mini-btn-navy[data-tur="teslim"]').forEach(btn=>{
+      btn.addEventListener('click', ()=> markTeslimEdildi(btn.dataset.id));
+    });
+    box.querySelectorAll('.mini-btn-ghost[data-tur="bilgi"]').forEach(btn=>{
+      btn.addEventListener('click', ()=> teslimBilgisiAc(btn.dataset.id));
+    });
+  } else {
+    if(teslimEdilenler.length === 0){
+      box.innerHTML = '<p class="empty">Son 7 günde teslim edilen yok.</p>';
+      return;
+    }
+    box.innerHTML = teslimEdilenler.map(item => `
+      <div class="teslim-item">
+        <div>
+          <div>${item.isim}</div>
+          <div class="meta">${item.ozet} · ${formatTarih(item.teslimEdildiTarihi)} teslim edildi</div>
+        </div>
+        <button class="mini-btn-ghost" data-id="${item.id}">Geri Al</button>
+      </div>
+    `).join('');
+    box.querySelectorAll('.mini-btn-ghost').forEach(btn=>{
+      btn.addEventListener('click', ()=> geriAl(btn.dataset.id));
+    });
+  }
+}
+
+document.getElementById('tabBekleyen').addEventListener('click', ()=>{
+  aktifSekme = 'bekleyen';
+  document.getElementById('tabBekleyen').classList.add('active');
+  document.getElementById('tabTeslim').classList.remove('active');
+  renderTeslimListesi();
+  bulutSenkronla('bekliyor');
+});
+document.getElementById('tabTeslim').addEventListener('click', ()=>{
+  aktifSekme = 'teslim';
+  document.getElementById('tabTeslim').classList.add('active');
+  document.getElementById('tabBekleyen').classList.remove('active');
+  renderTeslimListesi();
+  bulutSenkronla('teslim_edildi');
+});
+document.getElementById('yenileBtn').addEventListener('click', ()=>{
+  bulutSenkronla(aktifSekme === 'bekleyen' ? 'bekliyor' : 'teslim_edildi');
+});
+
+// Diğer telefonlarda oluşturulan/güncellenen kayıtları Google Sheet'ten çekip
+// yerel listeye işler (upsert: id eşleşiyorsa günceller, yoksa ekler)
+function bulutSenkronla(hedefDurum){
+  if(!BACKUP_URL || BACKUP_URL.indexOf('BURAYA_KENDI') !== -1) return;
+  const durumEl = document.getElementById('senkronDurumu');
+  durumEl.textContent = 'Diğer telefonlardan güncel liste çekiliyor...';
+  const url = `${BACKUP_URL}?isletme=${encodeURIComponent(isletmeAdi())}&durum=${encodeURIComponent(hedefDurum)}`;
+  fetch(url)
+    .then(r => r.json())
+    .then(bulutKayitlar => {
+      const list = JSON.parse(localStorage.getItem(LS_HISTORY) || '[]');
+      bulutKayitlar.forEach(bk => {
+        const mevcut = list.find(x => x.id === bk.id);
+        if(mevcut){
+          Object.assign(mevcut, bk);
+        } else {
+          list.unshift(bk);
+        }
+      });
+      localStorage.setItem(LS_HISTORY, JSON.stringify(list.slice(0,500)));
+      renderTeslimListesi();
+      renderHistory();
+      durumEl.textContent = 'Güncellendi ✓';
+      setTimeout(()=>{ if(durumEl.textContent === 'Güncellendi ✓') durumEl.textContent = ''; }, 3000);
+    })
+    .catch(()=>{
+      durumEl.textContent = 'Güncellenemedi (internet yok ya da bağlantı sorunu)';
+    });
+}
+
+function openWa(tel, mesaj){
+  const phone = normalizePhone(tel);
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(mesaj)}`;
+  window.open(url, '_blank');
+}
+function openSms(tel, mesaj){
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const sep = isIOS ? '&' : '?';
+  const url = `sms:${tel.replace(/\s/g,'')}${sep}body=${encodeURIComponent(mesaj)}`;
+  window.location.href = url;
+}
+
+// ------------------------------------------------------------
+// Abonelik durumu kontrolü - Pasif işletmeler müşteriye mesaj gönderemez
+// Gönder anında ağ isteği YAPILMAZ (yavaşlık ve "devam edilsin mi?" uyarısına
+// sebep oluyordu) - sadece önbellekteki son bilinen duruma anında bakılır.
+// Önbellek arka planda (sayfa açılışında, Ayarlar kaydedilince, periyodik
+// olarak) sessizce güncellenir.
+// ------------------------------------------------------------
+function aktifMi(durumStr){
+  if(!durumStr) return false;
+  return durumStr.toString().trim().toLocaleUpperCase('tr-TR').indexOf('AKT') === 0;
+}
+
+// Sunucudan taze abonelik durumu çeker, önbelleğe yazar. Tamamen arka planda
+// çalışır, hiçbir butonu bloklamaz.
+async function abonelikDurumunuGuncelle(){
+  if(!BACKUP_URL || BACKUP_URL.indexOf('BURAYA_KENDI') !== -1) return null;
+  try{
+    const url = `${BACKUP_URL}?isletme=${encodeURIComponent(isletmeAdi())}&tur=abonelik`;
+    const res = await fetch(url);
+    const data = await res.json();
+    localStorage.setItem(LS_ABONELIK_DURUM, data.durum || '');
+    localStorage.setItem(LS_ABONELIK_ZAMAN, new Date().toISOString());
+    return data.durum || '';
+  }catch(err){
+    return null;
+  }
+}
+
+// Gönder anında çağrılır - SADECE önbelleğe bakar, ağ beklemesi yok, anında sonuç döner.
+function abonelikAktifMiOnbellek(){
+  if(!BACKUP_URL || BACKUP_URL.indexOf('BURAYA_KENDI') !== -1) return true; // yedekleme kurulmamışsa engelleme
+  return aktifMi(localStorage.getItem(LS_ABONELIK_DURUM));
+}
+
+document.getElementById('sendWa').addEventListener('click', ()=>{
+  if(!validate()) return;
+  if(!abonelikAktifMiOnbellek()){
+    alert('Aboneliğiniz aktif değil. Mesaj gönderebilmek için lütfen Abonelik panelinden ödemenizi tamamlayın.');
+    document.getElementById('openAbonelik').click();
+    return;
+  }
+  saveHistory();
+  openWa(els.musteriTel.value, buildMessage());
+  abonelikDurumunuGuncelle(); // arka planda sessizce tazele, bir sonraki gönderim için
+});
+document.getElementById('sendSms').addEventListener('click', ()=>{
+  if(!validate()) return;
+  if(!abonelikAktifMiOnbellek()){
+    alert('Aboneliğiniz aktif değil. Mesaj gönderebilmek için lütfen Abonelik panelinden ödemenizi tamamlayın.');
+    document.getElementById('openAbonelik').click();
+    return;
+  }
+  saveHistory();
+  openSms(els.musteriTel.value, buildMessage());
+  abonelikDurumunuGuncelle(); // arka planda sessizce tazele, bir sonraki gönderim için
+});
+
+// Ayarlar
+const overlay = document.getElementById('overlay');
+document.getElementById('openSettings').addEventListener('click', ()=>{
+  document.getElementById('setName').value = localStorage.getItem(LS_NAME) || '';
+  document.getElementById('setTel').value = localStorage.getItem(LS_TEL) || '';
+  document.getElementById('setTel2').value = localStorage.getItem(LS_TEL2) || '';
+  const prices = getPrices();
+  document.getElementById('pMakina').value = prices['Makina Halısı'];
+  document.getElementById('pYun').value = prices['Yün Halı'];
+  document.getElementById('pShaggy').value = prices['Shaggy'];
+  document.getElementById('pBambu').value = prices['Bambu'];
+  overlay.classList.add('open');
+});
+document.getElementById('closeSettings').addEventListener('click', ()=> overlay.classList.remove('open'));
+overlay.addEventListener('click', (e)=>{ if(e.target === overlay) overlay.classList.remove('open'); });
+document.getElementById('saveSettings').addEventListener('click', ()=>{
+  const girilenIsim = document.getElementById('setName').value.trim();
+  if(!girilenIsim){
+    alert('Lütfen işletme adınızı girin. Bu isim, kayıtların doğru ayrılması için gereklidir.');
+    document.getElementById('setName').focus();
+    return;
+  }
+  const tel1 = document.getElementById('setTel').value.trim();
+  const tel2 = document.getElementById('setTel2').value.trim();
+  localStorage.setItem(LS_NAME, girilenIsim);
+  localStorage.setItem(LS_TEL, tel1);
+  localStorage.setItem(LS_TEL2, tel2);
+  const newPrices = {
+    'Makina Halısı': parseFloat(document.getElementById('pMakina').value || '0'),
+    'Yün Halı': parseFloat(document.getElementById('pYun').value || '0'),
+    'Shaggy': parseFloat(document.getElementById('pShaggy').value || '0'),
+    'Bambu': parseFloat(document.getElementById('pBambu').value || '0')
+  };
+  localStorage.setItem(LS_PRICES, JSON.stringify(newPrices));
+  document.getElementById('bizName').textContent = isletmeAdi();
+  overlay.classList.remove('open');
+  autoCalc();
+  isletmeKaydiGonder(girilenIsim, tel1, tel2);
+  setTimeout(abonelikDurumunuGuncelle, 1500); // İşletme kaydı Sheet'e işlensin diye kısa bir bekleme
+});
+
+// İşletme bilgisi kaydedilince (Ayarlar > Kaydet) Google Sheet'teki
+// "İşletmeler" sekmesine ve o işletmenin müşteri sekmesine yazılır.
+// Bu, müşteriye mesaj gönderilmesini beklemeden, Kaydet anında tetiklenir.
+function isletmeKaydiGonder(isletme, tel1, tel2){
+  if(!BACKUP_URL || BACKUP_URL.indexOf('BURAYA_KENDI') !== -1) return;
+  const payload = JSON.stringify({
+    aksiyon: 'isletme_kaydi',
+    isletme: isletme,
+    tel1: tel1,
+    tel2: tel2,
+    zaman: new Date().toISOString()
+  });
+  if(navigator.sendBeacon){
+    try{
+      const blob = new Blob([payload], {type:'text/plain;charset=UTF-8'});
+      if(navigator.sendBeacon(BACKUP_URL, blob)) return;
+    }catch(err){ /* aşağıdaki fetch'e düş */ }
+  }
+  fetch(BACKUP_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    keepalive: true,
+    headers: {'Content-Type': 'text/plain'},
+    body: payload
+  }).catch(()=>{});
+}
+
+// CSV dışa aktarma
+function csvIndir(){
+  const list = JSON.parse(localStorage.getItem(LS_HISTORY) || '[]');
+  if(list.length === 0){
+    alert('İndirilecek kayıt yok.');
+    return;
+  }
+  const basliklar = ['Müşteri Adı','Telefon','Adet','Ürün Cinsi','M²','Tutar (TL)','Alım Tarihi','Durum','Teslim Tarihi'];
+  const kacGuvenli = (v) => `"${(v === null || v === undefined ? '' : v).toString().replace(/"/g,'""')}"`;
+  const satirlar = list.map(x => [
+    x.isim, x.tel,
+    x.adet || '', x.urun || '', x.m2 || '', x.tutarDeger || '',
+    x.tarih,
+    x.durum === 'teslim_edildi' ? 'Teslim Edildi' : 'Bekliyor',
+    x.teslimEdildiTarihi || ''
+  ].map(kacGuvenli).join(';'));
+  const csv = [basliklar.join(';'), ...satirlar].join('\n');
+  const blob = new Blob(['\uFEFF' + csv], {type:'text/csv;charset=utf-8;'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `hali-kayitlari-${toInputDate(new Date())}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+document.getElementById('csvIndirBtn').addEventListener('click', csvIndir);
+
+// Google Sheet yedekleme (BACKUP_URL sabit olarak koda gömülü)
+function kaydiYedekle(item, aksiyon){
+  if(!BACKUP_URL || BACKUP_URL.indexOf('BURAYA_KENDI') !== -1) return;
+
+  const payload = JSON.stringify({
+    aksiyon: aksiyon,
+    isletme: isletmeAdi(),
+    id: item.id,
+    isim: item.isim,
+    tel: item.tel,
+    adet: item.adet,
+    urun: item.urun,
+    m2: item.m2,
+    tutarDeger: item.tutarDeger,
+    ozet: item.ozet,
+    tarih: item.tarih,
+    durum: item.durum,
+    teslimEdildiTarihi: item.teslimEdildiTarihi,
+    zaman: new Date().toISOString()
+  });
+
+  // WhatsApp/SMS'e geçiş sayfayı arka plana atabildiği için normal fetch isteği
+  // yarıda kesilebilir. sendBeacon, tarayıcı tarafından sayfa arka plana
+  // atılsa/kapansa bile isteğin teslim edilmesini garanti eder.
+  if(navigator.sendBeacon){
+    try{
+      const blob = new Blob([payload], {type:'text/plain;charset=UTF-8'});
+      if(navigator.sendBeacon(BACKUP_URL, blob)) return;
+    }catch(err){ /* aşağıdaki fetch'e düş */ }
+  }
+
+  fetch(BACKUP_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    keepalive: true,
+    headers: {'Content-Type': 'text/plain'},
+    body: payload
+  }).catch(()=>{ /* internet yoksa da form çalışmaya devam etsin, sessizce yut */ });
+}
+
+// İlk yükleme
+migrateHistory();
+document.getElementById('bizName').textContent = isletmeAdi();
+renderHistory();
+renderTeslimListesi();
+urunCinsiDegisti();
+
+// İlk kullanım: işletme adı hiç girilmemişse ayarlar panelini otomatik aç
+if(!localStorage.getItem(LS_NAME)){
+  document.getElementById('openSettings').click();
+} else {
+  bulutSenkronla('bekliyor');
+  abonelikDurumunuGuncelle();
+}
+
+// Önbellek uzun süre bayatlamasın diye sayfa açıkken periyodik olarak (arka planda,
+// hiçbir butonu bloklamadan) abonelik durumunu tazele
+setInterval(abonelikDurumunuGuncelle, 3 * 60 * 1000);
+</script>
+</body>
+</html>
