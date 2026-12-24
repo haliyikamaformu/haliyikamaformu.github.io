@@ -801,6 +801,46 @@ document.getElementById('abonelikOverlay').addEventListener('click', (e)=>{
   }
 });
 
+// Ödemeyi Yaptım, Durumu Kontrol Et butonu
+document.getElementById('abonelikKontrolBtn').addEventListener('click', async ()=>{
+  const btn = document.getElementById('abonelikKontrolBtn');
+  const mesajEl = document.getElementById('abonelikKontrolMesaj');
+  if(!BACKUP_URL || BACKUP_URL.indexOf('BURAYA_KENDI') !== -1) return;
+
+  btn.disabled = true;
+  btn.textContent = '⏳ Kontrol ediliyor...';
+  mesajEl.style.color = 'var(--ink-soft)';
+  mesajEl.textContent = 'Ödeme ve abonelik durumunuz sorgulanıyor...';
+
+  try{
+    const url = `${BACKUP_URL}?isletme=${encodeURIComponent(isletmeAdi())}&tur=abonelik&zorla=1`;
+    const res = await fetch(url);
+    const data = await res.json();
+    const durum = data.durum || '';
+
+    localStorage.setItem(LS_ABONELIK_DURUM, durum);
+    localStorage.setItem(LS_ABONELIK_ZAMAN, new Date().toISOString());
+
+    if(aktifMi(durum)){
+      mesajEl.style.color = 'var(--green)';
+      mesajEl.textContent = '✅ Aboneliğiniz aktif! Artık mesaj gönderebilirsiniz.';
+      setTimeout(()=>{
+        document.getElementById('abonelikOverlay').classList.remove('open');
+        mesajEl.textContent = '';
+      }, 1500);
+    } else {
+      mesajEl.style.color = 'var(--terracotta-dark)';
+      mesajEl.textContent = '⏳ Ödeme henüz yansımadı. Shopier\'de İlk Kayıt telefonunuzu kullandığınızdan emin olun; birazdan tekrar deneyebilirsiniz.';
+    }
+  }catch(err){
+    mesajEl.style.color = 'var(--terracotta-dark)';
+    mesajEl.textContent = 'Bağlantı hatası oluştu. İnternetinizi kontrol edip tekrar deneyin.';
+  }finally{
+    btn.disabled = false;
+    btn.textContent = '✅ Ödemeyi Yaptım, Durumu Kontrol Et';
+  }
+});
+
 // Abonelik: Kartla Öde (Shopier)
 document.getElementById('shopierBtn').addEventListener('click', ()=>{
   window.open(SHOPIER_URL, '_blank');
